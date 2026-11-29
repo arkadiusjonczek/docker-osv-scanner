@@ -9,7 +9,7 @@ on:
       - main
     paths:
       - 'Dockerfile'
-      - '.github/workflows/build.yml'
+      - '.github/workflows/build.yaml'
 
 env:
   IMAGE_NAME: osv-scanner

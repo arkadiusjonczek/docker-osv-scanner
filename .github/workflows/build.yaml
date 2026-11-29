@@ -1,0 +1,46 @@
+name: Build and Push Offline OSV-Scanner Image
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Dockerfile'
+      - '.github/workflows/build.yml'
+
+env:
+  IMAGE_NAME: osv-scanner
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v7
+
+      - name: Datetime Tag erzeugen
+        id: timestamp
+        run: echo "DATETIME=$(date -u +'%Y%m%d-%H%M')" >> $GITHUB_OUTPUT
+
+      - name: Docker Buildx einrichten
+        uses: docker/setup-buildx-action@v4
+
+      - name: Bei Docker Hub anmelden
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Image bauen und mit latest + Datetime pushen
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          no-cache: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ steps.timestamp.outputs.DATETIME }}

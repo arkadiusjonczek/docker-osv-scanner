@@ -9,7 +9,7 @@ RUN DB_DIR="/osv-db/osv-scanner" && \
     for eco in "PyPI" "Maven" "Go" "npm" "Debian" "Alpine" "Red Hat"; do \
         ENCODED_ECO=$(printf '%s' "$eco" | sed 's/ /%20/g'); \
         mkdir -p "${DB_DIR}/${eco}"; \
-        curl -fL "https://googleapis.com/{ENCODED_ECO}/all.zip" -o "${DB_DIR}/${eco}/all.zip"; \
+        curl -fL "https://osv-vulnerabilities.storage.googleapis.com/{ENCODED_ECO}/all.zip" -o "${DB_DIR}/${eco}/all.zip"; \
     done
 
 FROM cgr.dev/chainguard/static:latest

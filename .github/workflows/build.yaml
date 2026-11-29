@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - pipeline
     paths:
       - 'Dockerfile'
       - '.github/workflows/build.yml'

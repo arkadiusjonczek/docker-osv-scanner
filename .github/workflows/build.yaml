@@ -35,10 +35,17 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Setup QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v4
+
       - name: Image bauen und mit latest + Datetime pushen
         uses: docker/build-push-action@v7
         with:
           context: .
+          platforms: linux/amd64, linux/arm64
           push: true
           no-cache: true
           tags: |

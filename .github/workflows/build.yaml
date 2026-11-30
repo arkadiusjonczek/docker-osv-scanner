@@ -24,7 +24,7 @@ jobs:
 
       - name: Datetime Tag erzeugen
         id: timestamp
-        run: echo "DATETIME=$(date -u +'%Y%m%d-%H%M')" >> $GITHUB_OUTPUT
+        run: echo "DATETIME=$(date -u +'%Y%m%d%H%M%S')" >> $GITHUB_OUTPUT
 
       - name: Docker Buildx einrichten
         uses: docker/setup-buildx-action@v4
